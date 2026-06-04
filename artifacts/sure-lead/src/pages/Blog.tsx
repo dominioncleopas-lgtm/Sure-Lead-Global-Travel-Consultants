@@ -3,9 +3,12 @@ import { Link } from "wouter";
 import { Input } from "@/components/ui/input";
 import { useListBlogPosts, getListBlogPostsQueryKey } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
+import { Clock, Calendar, ArrowRight, Search, Tag } from "lucide-react";
 
 export function Blog() {
   const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  
   const { data: posts, isLoading } = useListBlogPosts({ search }, {
     query: { queryKey: getListBlogPostsQueryKey({ search }) }
   });
@@ -19,71 +22,198 @@ export function Blog() {
   };
 
   const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } }
+  };
+
+  // Derive categories from posts
+  const categories = ["All", ...Array.from(new Set(posts?.map(p => p.category) || []))];
+  
+  const filteredPosts = posts?.filter(post => 
+    selectedCategory === "All" || post.category === selectedCategory
+  );
+
+  const featuredPost = filteredPosts?.find(p => p.featured) || filteredPosts?.[0];
+  const regularPosts = filteredPosts?.filter(p => p.id !== featuredPost?.id);
+
+  // Estimate reading time based on content length
+  const getReadingTime = (content: string) => {
+    const wordsPerMinute = 200;
+    const words = content.trim().split(/\s+/).length;
+    return Math.max(1, Math.ceil(words / wordsPerMinute));
   };
 
   return (
-    <div className="py-20 bg-gray-50 min-h-screen">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <h1 className="text-4xl font-bold text-primary mb-4 font-poppins">Blog & Resources</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl">
-              Insights, guides, and updates on international education.
-            </p>
-          </div>
-          <div className="w-full md:w-72">
+    <div className="bg-gray-50 min-h-screen">
+      {/* Header */}
+      <div className="bg-[#0A3D91] pt-24 pb-20 text-center text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1456324504439-367cee3b3c32?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center opacity-10 mix-blend-overlay"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-extrabold font-poppins mb-6"
+          >
+            Insights & <span className="gradient-text-gold">Resources</span>
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-xl text-blue-100 max-w-2xl mx-auto font-light mb-10"
+          >
+            Expert advice, inspiring stories, and the latest updates in international education.
+          </motion.p>
+          
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="max-w-md mx-auto relative"
+          >
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
             <Input 
               placeholder="Search articles..." 
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="bg-white"
+              className="pl-12 h-14 bg-white/10 border-white/20 text-white placeholder:text-blue-200/70 rounded-full focus-visible:ring-white/30 text-lg backdrop-blur-sm"
             />
-          </div>
+          </motion.div>
+        </div>
+      </div>
+
+      <div className="container mx-auto px-4 py-16">
+        {/* Category Filters */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-16">
+          <Tag className="text-gray-400 mr-2" size={20} />
+          {categories.map((cat, i) => (
+            <button
+              key={i}
+              onClick={() => setSelectedCategory(cat)}
+              className={`px-6 py-2.5 rounded-full text-sm font-medium transition-all ${
+                selectedCategory === cat 
+                  ? "bg-primary text-white shadow-md" 
+                  : "bg-white text-gray-600 border border-gray-200 hover:border-primary hover:text-primary"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
 
         {isLoading ? (
-          <div className="text-center py-12 text-muted-foreground">Loading articles...</div>
-        ) : posts?.length === 0 ? (
-          <div className="text-center py-12 text-muted-foreground bg-white rounded-xl border border-border">No articles found.</div>
+          <div className="text-center py-20 text-muted-foreground text-lg">Loading articles...</div>
+        ) : filteredPosts?.length === 0 ? (
+          <div className="text-center py-20 bg-white rounded-[24px] border border-gray-100 shadow-sm">
+            <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 text-gray-400">
+              <Search size={24} />
+            </div>
+            <h3 className="text-xl font-semibold text-gray-900 mb-2 font-poppins">No articles found</h3>
+            <p className="text-gray-500">Try adjusting your search or category filter.</p>
+          </div>
         ) : (
-          <motion.div variants={container} initial="hidden" animate="show" className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {posts?.map((post) => (
-              <motion.div key={post.id} variants={item} className="bg-white rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-                {post.imageUrl ? (
-                  <div className="h-56 overflow-hidden bg-muted">
-                    <img src={post.imageUrl} alt={post.title} className="w-full h-full object-cover transition-transform hover:scale-105" />
+          <>
+            {/* Featured Article Hero */}
+            {featuredPost && selectedCategory === "All" && search === "" && (
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-16 bg-white rounded-[32px] border border-gray-100 shadow-xl overflow-hidden hover-lift group flex flex-col lg:flex-row"
+              >
+                <div className="lg:w-3/5 relative h-64 lg:h-auto overflow-hidden">
+                  {featuredPost.imageUrl ? (
+                    <img src={featuredPost.imageUrl} alt={featuredPost.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  ) : (
+                    <div className="w-full h-full premium-gradient-bg flex items-center justify-center">
+                      <span className="text-white/30 font-poppins font-bold text-4xl text-center px-10">{featuredPost.title}</span>
+                    </div>
+                  )}
+                  <div className="absolute top-6 left-6 bg-secondary text-secondary-foreground text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider shadow-lg">
+                    Featured
                   </div>
-                ) : (
-                  <div className="h-48 bg-primary/5 flex items-center justify-center">
-                    <span className="text-primary/20 font-poppins font-bold text-xl px-6 text-center">{post.title}</span>
+                </div>
+                <div className="lg:w-2/5 p-10 lg:p-14 flex flex-col justify-center">
+                  <div className="flex items-center gap-4 text-sm font-medium text-gray-500 mb-6">
+                    <span className="text-primary bg-primary/10 px-3 py-1 rounded-full uppercase tracking-wider text-xs">
+                      {featuredPost.category}
+                    </span>
+                    <span className="flex items-center">
+                      <Calendar size={14} className="mr-1.5" />
+                      {new Date(featuredPost.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
+                    </span>
+                    <span className="flex items-center">
+                      <Clock size={14} className="mr-1.5" />
+                      {getReadingTime(featuredPost.content)} min read
+                    </span>
                   </div>
-                )}
-                <div className="p-6 flex-1 flex flex-col">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="bg-secondary/10 text-secondary-foreground text-xs font-semibold px-2.5 py-0.5 rounded uppercase tracking-wider">{post.category}</span>
-                    <span className="text-xs text-muted-foreground">{new Date(post.createdAt).toLocaleDateString()}</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-primary mb-3 font-poppins line-clamp-2">
-                    <Link href={`/blog/${post.id}`} className="hover:text-secondary transition-colors">
-                      {post.title}
+                  <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-6 font-poppins leading-tight group-hover:text-primary transition-colors">
+                    <Link href={`/blog/${featuredPost.id}`}>
+                      {featuredPost.title}
                     </Link>
-                  </h3>
-                  <p className="text-muted-foreground mb-6 line-clamp-3 flex-1">{post.excerpt}</p>
-                  <div className="flex items-center justify-between border-t border-border pt-4 mt-auto">
-                    <span className="text-sm font-medium text-gray-700">{post.author}</span>
-                    <Link href={`/blog/${post.id}`} className="text-primary font-semibold text-sm hover:text-secondary transition-colors flex items-center gap-1">
-                      Read More
-                      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-                      </svg>
+                  </h2>
+                  <p className="text-gray-600 mb-8 text-lg line-clamp-3 leading-relaxed">
+                    {featuredPost.excerpt}
+                  </p>
+                  <div className="flex items-center justify-between mt-auto pt-8 border-t border-gray-100">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-sm">
+                        {featuredPost.author.charAt(0)}
+                      </div>
+                      <span className="font-semibold text-gray-900">{featuredPost.author}</span>
+                    </div>
+                    <Link href={`/blog/${featuredPost.id}`} className="flex items-center gap-2 text-primary font-semibold hover:text-secondary transition-colors">
+                      Read Article <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </div>
                 </div>
               </motion.div>
-            ))}
-          </motion.div>
+            )}
+
+            {/* Regular Posts Grid */}
+            <motion.div variants={container} initial="hidden" animate="show" className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {regularPosts?.map((post) => (
+                <motion.div key={post.id} variants={item} className="bg-white rounded-[24px] border border-gray-100 overflow-hidden shadow-sm hover-lift flex flex-col group">
+                  {post.imageUrl ? (
+                    <div className="h-56 overflow-hidden">
+                      <img src={post.imageUrl} alt={post.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                    </div>
+                  ) : (
+                    <div className="h-56 bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center p-6">
+                      <span className="text-blue-200 font-poppins font-bold text-2xl text-center leading-snug">{post.title}</span>
+                    </div>
+                  )}
+                  <div className="p-8 flex-1 flex flex-col">
+                    <div className="flex items-center justify-between mb-4 text-xs font-medium text-gray-500">
+                      <span className="text-primary bg-primary/10 px-3 py-1 rounded-full uppercase tracking-wider">
+                        {post.category}
+                      </span>
+                      <span className="flex items-center">
+                        <Clock size={14} className="mr-1" />
+                        {getReadingTime(post.content)} min
+                      </span>
+                    </div>
+                    <h3 className="text-2xl font-bold text-gray-900 mb-3 font-poppins line-clamp-2 leading-tight group-hover:text-primary transition-colors">
+                      <Link href={`/blog/${post.id}`}>
+                        {post.title}
+                      </Link>
+                    </h3>
+                    <p className="text-gray-600 mb-6 line-clamp-3 leading-relaxed flex-1">{post.excerpt}</p>
+                    
+                    <div className="flex items-center justify-between border-t border-gray-100 pt-6 mt-auto">
+                      <span className="text-sm text-gray-500 flex items-center">
+                        <Calendar size={14} className="mr-1.5" />
+                        {new Date(post.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                      </span>
+                      <Link href={`/blog/${post.id}`} className="text-primary font-semibold text-sm hover:text-secondary transition-colors flex items-center gap-1 group/link">
+                        Read More
+                        <ArrowRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+          </>
         )}
       </div>
     </div>

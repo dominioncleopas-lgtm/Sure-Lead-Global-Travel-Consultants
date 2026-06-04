@@ -1,0 +1,1 @@
+- [Framer Motion TS quirks](framer-motion-ts.md) — Variants type requires `as const` on `type`, `ease` string properties inside variant objects.

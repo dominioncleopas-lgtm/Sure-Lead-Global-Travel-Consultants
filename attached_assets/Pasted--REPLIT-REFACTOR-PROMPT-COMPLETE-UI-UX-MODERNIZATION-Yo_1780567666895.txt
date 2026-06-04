@@ -1,0 +1,516 @@
+# REPLIT REFACTOR PROMPT – COMPLETE UI/UX MODERNIZATION
+
+You are a Senior UI/UX Designer, Frontend Architect, and Product Designer.
+
+Analyze the entire SURE LEAD GLOBAL application and completely redesign the user interface from scratch while preserving all existing functionality.
+
+Your goal is to transform the platform into a premium international education portal comparable to leading global brands in education technology and student mobility.
+
+---
+
+# STEP 1: GLOBAL DESIGN SYSTEM
+
+Create a modern design system.
+
+## Color Palette
+
+Primary:
+
+* #0A3D91 (Deep Royal Blue)
+
+Secondary:
+
+* #D4A017 (Premium Gold)
+
+Accent:
+
+* #3B82F6
+* #6366F1
+* #8B5CF6
+
+Background:
+
+* #F8FAFC
+* #FFFFFF
+
+Dark Mode:
+
+* #0F172A
+* #1E293B
+
+Success:
+
+* #22C55E
+
+Warning:
+
+* #F59E0B
+
+Error:
+
+* #EF4444
+
+---
+
+## Typography
+
+Use:
+
+* Poppins
+* Inter
+
+Font hierarchy:
+
+Hero:
+
+* 56px
+* Bold
+
+Section Titles:
+
+* 36px
+* Bold
+
+Subtitles:
+
+* 24px
+
+Body:
+
+* 16px
+
+Small:
+
+* 14px
+
+Improve readability across all devices.
+
+---
+
+# STEP 2: MODERN GLASSMORPHISM + GRADIENT DESIGN
+
+Implement:
+
+* Soft Glassmorphism
+* Modern Gradients
+* Layered Shadows
+* Floating Cards
+* Smooth Depth Effects
+
+Use gradients such as:
+
+Primary:
+linear-gradient(
+135deg,
+#0A3D91,
+#3B82F6
+)
+
+Secondary:
+linear-gradient(
+135deg,
+#6366F1,
+#8B5CF6
+)
+
+Gold Accent:
+linear-gradient(
+135deg,
+#D4A017,
+#FBBF24
+)
+
+Avoid flat colors.
+
+Every important section should feel premium and modern.
+
+---
+
+# STEP 3: REBUILD ALL CARDS
+
+Refactor every card component.
+
+Current cards should become:
+
+* Rounded corners (24px)
+* Glass effect
+* Gradient borders
+* Hover lift animation
+* Shadow depth
+* Interactive glow
+
+On hover:
+
+* Scale 1.03
+* Shadow increase
+* Smooth transition
+
+Animation duration:
+300ms
+
+Apply to:
+
+* Service cards
+* Scholarship cards
+* University cards
+* Internship cards
+* Testimonial cards
+* Blog cards
+* Dashboard cards
+
+---
+
+# STEP 4: HOME PAGE REDESIGN
+
+Create a premium landing page.
+
+---
+
+## HERO SECTION
+
+Replace current hero with:
+
+Full-screen hero.
+
+Left Side:
+
+* Strong headline
+* Value proposition
+* CTA buttons
+
+Right Side:
+
+* Floating illustrations
+* Student images
+* University imagery
+
+Add:
+
+Floating animated blobs.
+
+Parallax effects.
+
+Gradient background.
+
+Animated statistics.
+
+---
+
+## TRUST BAR
+
+Add:
+
+* Partner Universities
+* Scholarship Providers
+* Visa Success Rate
+
+Logo slider animation.
+
+---
+
+## SERVICES SECTION
+
+Convert to Bento Grid Layout.
+
+Cards should have:
+
+* Gradient icon backgrounds
+* Hover animations
+* Smooth transitions
+
+---
+
+## SUCCESS COUNTERS
+
+Animated number counters.
+
+Examples:
+
+* Students Admitted
+* Scholarships Won
+* Countries Served
+* Partner Institutions
+
+Count animation on scroll.
+
+---
+
+# STEP 5: TESTIMONIAL SECTION
+
+Completely redesign.
+
+Replace static testimonials with:
+
+Modern carousel slider.
+
+Features:
+
+* Student photos
+* Country flags
+* University logos
+* Star ratings
+
+Add:
+
+Auto-slide animation.
+
+Glass cards.
+
+Smooth transitions.
+
+Video testimonial support.
+
+---
+
+# STEP 6: OPPORTUNITIES PORTAL
+
+Transform into a premium dashboard experience.
+
+---
+
+## SEARCH EXPERIENCE
+
+Add:
+
+Sticky search bar.
+
+Filters:
+
+* Country
+* Degree
+* Scholarship Type
+* Funding Level
+
+Use:
+
+Modern dropdowns.
+
+Animated chips.
+
+Search suggestions.
+
+---
+
+## OPPORTUNITY CARDS
+
+Each card should display:
+
+* University logo
+* Country flag
+* Deadline badge
+* Funding badge
+
+Hover effect:
+
+* Elevation
+* Glow
+* Animated CTA
+
+---
+
+# STEP 7: CONSULTATION BOOKING
+
+Redesign booking forms.
+
+Use:
+
+Multi-step wizard.
+
+Step 1:
+Personal Information
+
+Step 2:
+Study Interests
+
+Step 3:
+Country Preferences
+
+Step 4:
+Schedule Booking
+
+Add:
+
+Progress indicator.
+
+Animations between steps.
+
+Autosave draft.
+
+---
+
+# STEP 8: BLOG REDESIGN
+
+Create modern blog experience.
+
+Features:
+
+* Featured article hero
+* Category tabs
+* Trending articles
+* Reading time badges
+* Social sharing
+
+Card design:
+
+Modern magazine style.
+
+---
+
+# STEP 9: ADMIN DASHBOARD REFACTOR
+
+Completely modernize.
+
+---
+
+## DASHBOARD OVERVIEW
+
+Create:
+
+Premium analytics dashboard.
+
+Widgets:
+
+* Leads
+* Consultations
+* Scholarships
+* Testimonials
+
+Display:
+
+Charts
+Graphs
+Activity feeds
+
+Use:
+
+Gradient statistic cards.
+
+Micro animations.
+
+---
+
+## TABLES
+
+Replace plain tables with:
+
+Modern data grids.
+
+Features:
+
+* Search
+* Sort
+* Filter
+* Pagination
+
+Sticky headers.
+
+Responsive behavior.
+
+---
+
+# STEP 10: ANIMATION SYSTEM
+
+Use Framer Motion.
+
+Add:
+
+Page transitions.
+
+Scroll animations.
+
+Fade-ins.
+
+Slide-ups.
+
+Stagger animations.
+
+Card reveals.
+
+Counter animations.
+
+Micro interactions.
+
+Button effects.
+
+Loading skeletons.
+
+Never use jarring animations.
+
+Everything should feel smooth and premium.
+
+---
+
+# STEP 11: MOBILE OPTIMIZATION
+
+Audit every page.
+
+Fix:
+
+* Overflow issues
+* Layout breaks
+* Button spacing
+* Typography scaling
+
+Target:
+
+320px
+375px
+425px
+768px
+1024px
+1440px
+
+Ensure pixel-perfect responsiveness.
+
+---
+
+# STEP 12: ACCESSIBILITY
+
+Implement:
+
+* WCAG compliance
+* Keyboard navigation
+* Screen reader support
+* Proper color contrast
+
+---
+
+# STEP 13: PERFORMANCE
+
+Optimize:
+
+* Images
+* Fonts
+* Animations
+
+Implement:
+
+* Lazy loading
+* Code splitting
+* Route optimization
+
+Target:
+
+95+ Lighthouse Score
+
+---
+
+# STEP 14: FINAL POLISH
+
+Review entire application.
+
+Identify:
+
+* Inconsistent spacing
+* Weak typography
+* Poor contrast
+* Outdated components
+
+Refactor everything to achieve:
+
+* Premium SaaS Quality
+* Apple-Level Polish
+* Stripe-Level Simplicity
+* Modern EdTech Feel
+
+The final result should look like a world-class international education platform that inspires trust, professionalism, and conversion while maintaining excellent performance across all devices.

@@ -3,6 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
 import { 
   useListScholarships, getListScholarshipsQueryKey,
   useListUniversities, getListUniversitiesQueryKey,
@@ -10,6 +11,7 @@ import {
 } from "@workspace/api-client-react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { Search, MapPin, GraduationCap, DollarSign, Clock, Building2, Briefcase } from "lucide-react";
 
 export function Opportunities() {
   const [scholarshipFilters, setScholarshipFilters] = useState({ search: "", country: "", degreeLevel: "", fundingType: "" });
@@ -37,34 +39,58 @@ export function Opportunities() {
   };
 
   const item = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
+    hidden: { opacity: 0, y: 30 },
+    show: { opacity: 1, y: 0, transition: { type: "spring" as const, stiffness: 300, damping: 24 } }
   };
 
   return (
-    <div className="py-20 bg-gray-50 min-h-screen">
-      <div className="container mx-auto px-4">
-        <h1 className="text-4xl font-bold text-primary mb-4 font-poppins text-center">Opportunities Portal</h1>
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Explore global opportunities including scholarships, top universities, and international internships to advance your career.
-        </p>
+    <div className="bg-gray-50 min-h-screen">
+      {/* Hero Header */}
+      <div className="bg-[#0A3D91] pt-24 pb-32 text-center text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center opacity-5 mix-blend-overlay"></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-5xl lg:text-6xl font-extrabold font-poppins mb-6"
+          >
+            Opportunities <span className="gradient-text-gold">Portal</span>
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="text-xl text-blue-100 max-w-2xl mx-auto font-light"
+          >
+            Explore global scholarships, world-class universities, and career-accelerating internships.
+          </motion.p>
+        </div>
+      </div>
 
+      <div className="container mx-auto px-4 -mt-16 relative z-20 pb-24">
         <Tabs defaultValue="scholarships" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 max-w-2xl mx-auto mb-12">
-            <TabsTrigger value="scholarships">Scholarships</TabsTrigger>
-            <TabsTrigger value="universities">Universities</TabsTrigger>
-            <TabsTrigger value="internships">Internships</TabsTrigger>
-          </TabsList>
+          <div className="bg-white rounded-full p-2 shadow-lg mb-12 max-w-3xl mx-auto border border-gray-100">
+            <TabsList className="grid w-full grid-cols-3 bg-transparent p-0">
+              <TabsTrigger value="scholarships" className="rounded-full data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md py-3 text-base">Scholarships</TabsTrigger>
+              <TabsTrigger value="universities" className="rounded-full data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md py-3 text-base">Universities</TabsTrigger>
+              <TabsTrigger value="internships" className="rounded-full data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-md py-3 text-base">Internships</TabsTrigger>
+            </TabsList>
+          </div>
 
           <TabsContent value="scholarships">
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-border mb-8 grid md:grid-cols-4 gap-4">
-              <Input 
-                placeholder="Search scholarships..." 
-                value={scholarshipFilters.search}
-                onChange={(e) => setScholarshipFilters(p => ({ ...p, search: e.target.value }))}
-              />
+            {/* Sticky Filter Bar */}
+            <div className="sticky top-20 z-30 bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-gray-100 mb-10 grid md:grid-cols-4 gap-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                <Input 
+                  placeholder="Search scholarships..." 
+                  value={scholarshipFilters.search}
+                  onChange={(e) => setScholarshipFilters(p => ({ ...p, search: e.target.value }))}
+                  className="pl-10 bg-white border-gray-200"
+                />
+              </div>
               <Select onValueChange={(v) => setScholarshipFilters(p => ({ ...p, country: v === "all" ? "" : v }))}>
-                <SelectTrigger><SelectValue placeholder="Country" /></SelectTrigger>
+                <SelectTrigger className="bg-white"><SelectValue placeholder="Country" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Countries</SelectItem>
                   <SelectItem value="UK">United Kingdom</SelectItem>
@@ -74,7 +100,7 @@ export function Opportunities() {
                 </SelectContent>
               </Select>
               <Select onValueChange={(v) => setScholarshipFilters(p => ({ ...p, degreeLevel: v === "all" ? "" : v }))}>
-                <SelectTrigger><SelectValue placeholder="Degree Level" /></SelectTrigger>
+                <SelectTrigger className="bg-white"><SelectValue placeholder="Degree Level" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Levels</SelectItem>
                   <SelectItem value="Undergraduate">Undergraduate</SelectItem>
@@ -83,7 +109,7 @@ export function Opportunities() {
                 </SelectContent>
               </Select>
               <Select onValueChange={(v) => setScholarshipFilters(p => ({ ...p, fundingType: v === "all" ? "" : v }))}>
-                <SelectTrigger><SelectValue placeholder="Funding Type" /></SelectTrigger>
+                <SelectTrigger className="bg-white"><SelectValue placeholder="Funding Type" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Types</SelectItem>
                   <SelectItem value="Fully Funded">Fully Funded</SelectItem>
@@ -93,34 +119,45 @@ export function Opportunities() {
             </div>
 
             {loadingScholarships ? (
-              <div className="text-center py-12 text-muted-foreground">Loading scholarships...</div>
+              <div className="text-center py-20 text-muted-foreground text-lg">Searching opportunities...</div>
             ) : scholarships?.length === 0 ? (
-              <div className="text-center py-12 text-muted-foreground bg-white rounded-xl border border-border">No scholarships found matching your criteria.</div>
+              <div className="text-center py-20 text-muted-foreground bg-white rounded-2xl border border-gray-100 shadow-sm text-lg">No scholarships found matching your criteria.</div>
             ) : (
-              <motion.div variants={container} initial="hidden" animate="show" className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <motion.div variants={container} initial="hidden" animate="show" className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {scholarships?.map((scholarship) => (
-                  <motion.div key={scholarship.id} variants={item} className="bg-white rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-                    <div className="p-6 flex-1">
-                      <div className="flex justify-between items-start mb-4">
-                        <span className="bg-secondary/20 text-secondary-foreground text-xs font-semibold px-3 py-1 rounded-full">{scholarship.fundingType}</span>
-                        <span className="text-xs text-muted-foreground font-medium">{scholarship.country}</span>
+                  <motion.div key={scholarship.id} variants={item} className="bg-white rounded-[24px] border border-gray-100 overflow-hidden shadow-sm hover-lift flex flex-col group">
+                    <div className="p-8 flex-1">
+                      <div className="flex justify-between items-start mb-6">
+                        <Badge className={`${scholarship.fundingType === 'Fully Funded' ? 'bg-green-100 text-green-800 hover:bg-green-100' : 'bg-blue-100 text-blue-800 hover:bg-blue-100'} border-0 px-3 py-1 text-xs uppercase tracking-wider`}>
+                          {scholarship.fundingType}
+                        </Badge>
+                        <div className="flex items-center text-gray-500 text-sm font-medium bg-gray-50 px-3 py-1 rounded-full">
+                          <MapPin size={14} className="mr-1" /> {scholarship.country}
+                        </div>
                       </div>
-                      <h3 className="text-xl font-bold text-primary mb-2 font-poppins">{scholarship.title}</h3>
-                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{scholarship.description}</p>
-                      <div className="flex items-center gap-4 text-sm text-gray-600 mb-6">
-                        <div className="flex items-center gap-1">
-                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" /></svg>
-                          {scholarship.degreeLevel}
+                      <h3 className="text-2xl font-bold text-gray-900 mb-3 font-poppins group-hover:text-primary transition-colors">{scholarship.title}</h3>
+                      <p className="text-gray-600 mb-6 line-clamp-3 leading-relaxed">{scholarship.description}</p>
+                      
+                      <div className="space-y-3 mb-6">
+                        <div className="flex items-center text-gray-700 text-sm">
+                          <GraduationCap size={16} className="text-primary mr-3 shrink-0" />
+                          <span className="font-medium">{scholarship.degreeLevel}</span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                          {new Date(scholarship.deadline).toLocaleDateString()}
+                        <div className="flex items-center text-gray-700 text-sm">
+                          <Clock size={16} className="text-red-500 mr-3 shrink-0" />
+                          <span>Deadline: <span className="font-semibold text-red-600">{new Date(scholarship.deadline).toLocaleDateString()}</span></span>
                         </div>
+                        {scholarship.amount && (
+                          <div className="flex items-center text-gray-700 text-sm">
+                            <DollarSign size={16} className="text-green-600 mr-3 shrink-0" />
+                            <span className="font-medium text-green-700">{scholarship.amount}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
-                    <div className="p-6 border-t border-border bg-gray-50/50 mt-auto">
-                      <Button className="w-full" variant="outline" asChild>
-                        <Link href="/consultation">Apply Now</Link>
+                    <div className="p-6 pt-0 mt-auto">
+                      <Button className="w-full rounded-xl h-12 bg-gray-900 hover:bg-primary text-white transition-colors" asChild>
+                        <Link href="/consultation">Apply with Sure Lead</Link>
                       </Button>
                     </div>
                   </motion.div>
@@ -129,15 +166,20 @@ export function Opportunities() {
             )}
           </TabsContent>
 
+          {/* Similar structure for Universities and Internships */}
           <TabsContent value="universities">
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-border mb-8 grid md:grid-cols-3 gap-4">
-              <Input 
-                placeholder="Search universities..." 
-                value={universityFilters.search}
-                onChange={(e) => setUniversityFilters(p => ({ ...p, search: e.target.value }))}
-              />
+            <div className="sticky top-20 z-30 bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-gray-100 mb-10 grid md:grid-cols-3 gap-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                <Input 
+                  placeholder="Search universities..." 
+                  value={universityFilters.search}
+                  onChange={(e) => setUniversityFilters(p => ({ ...p, search: e.target.value }))}
+                  className="pl-10 bg-white border-gray-200"
+                />
+              </div>
               <Select onValueChange={(v) => setUniversityFilters(p => ({ ...p, country: v === "all" ? "" : v }))}>
-                <SelectTrigger><SelectValue placeholder="Country" /></SelectTrigger>
+                <SelectTrigger className="bg-white"><SelectValue placeholder="Country" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Countries</SelectItem>
                   <SelectItem value="UK">United Kingdom</SelectItem>
@@ -147,7 +189,7 @@ export function Opportunities() {
                 </SelectContent>
               </Select>
               <Select onValueChange={(v) => setUniversityFilters(p => ({ ...p, degreeType: v === "all" ? "" : v }))}>
-                <SelectTrigger><SelectValue placeholder="Degree Type" /></SelectTrigger>
+                <SelectTrigger className="bg-white"><SelectValue placeholder="Degree Type" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Types</SelectItem>
                   <SelectItem value="Bachelors">Bachelors</SelectItem>
@@ -158,36 +200,38 @@ export function Opportunities() {
             </div>
 
             {loadingUniversities ? (
-              <div className="text-center py-12 text-muted-foreground">Loading universities...</div>
+              <div className="text-center py-20 text-muted-foreground text-lg">Searching universities...</div>
             ) : universities?.length === 0 ? (
-              <div className="text-center py-12 text-muted-foreground bg-white rounded-xl border border-border">No universities found matching your criteria.</div>
+              <div className="text-center py-20 text-muted-foreground bg-white rounded-2xl border border-gray-100 shadow-sm text-lg">No universities found.</div>
             ) : (
-              <motion.div variants={container} initial="hidden" animate="show" className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <motion.div variants={container} initial="hidden" animate="show" className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {universities?.map((university) => (
-                  <motion.div key={university.id} variants={item} className="bg-white rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-                    {university.imageUrl && (
-                      <div className="h-48 overflow-hidden bg-muted">
-                        <img src={university.imageUrl} alt={university.name} className="w-full h-full object-cover transition-transform hover:scale-105" />
+                  <motion.div key={university.id} variants={item} className="bg-white rounded-[24px] border border-gray-100 overflow-hidden shadow-sm hover-lift flex flex-col">
+                    {university.imageUrl ? (
+                      <div className="h-56 overflow-hidden">
+                        <img src={university.imageUrl} alt={university.name} className="w-full h-full object-cover transition-transform duration-700 hover:scale-110" />
+                      </div>
+                    ) : (
+                      <div className="h-56 bg-gradient-to-br from-blue-50 to-indigo-50 flex items-center justify-center">
+                        <Building2 size={48} className="text-blue-200" />
                       </div>
                     )}
-                    <div className="p-6 flex-1">
-                      <div className="flex justify-between items-start mb-2">
-                        <h3 className="text-xl font-bold text-primary font-poppins">{university.name}</h3>
+                    <div className="p-8 flex-1">
+                      <div className="flex items-center text-secondary font-semibold text-sm mb-3">
+                        <MapPin size={14} className="mr-1" /> {university.country}
                       </div>
-                      <p className="text-sm font-medium text-secondary-foreground mb-4">{university.country}</p>
-                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{university.description}</p>
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-gray-600">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-4 font-poppins">{university.name}</h3>
+                      <p className="text-gray-600 mb-6 line-clamp-3">{university.description}</p>
+                      
+                      <div className="flex flex-wrap gap-2 mb-6">
                         {university.ranking && (
-                          <span className="bg-gray-100 px-2 py-1 rounded">Rank: #{university.ranking}</span>
+                          <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200">Rank #{university.ranking}</Badge>
                         )}
-                        <span className="bg-gray-100 px-2 py-1 rounded">{university.degreeType}</span>
-                        {university.tuitionRange && (
-                          <span className="bg-gray-100 px-2 py-1 rounded">{university.tuitionRange}</span>
-                        )}
+                        <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">{university.degreeType}</Badge>
                       </div>
                     </div>
-                    <div className="p-6 border-t border-border bg-gray-50/50 mt-auto">
-                      <Button className="w-full" asChild>
+                    <div className="p-6 pt-0 mt-auto">
+                      <Button className="w-full rounded-xl h-12" variant="outline" asChild>
                         <Link href="/consultation">Enquire Now</Link>
                       </Button>
                     </div>
@@ -198,14 +242,18 @@ export function Opportunities() {
           </TabsContent>
 
           <TabsContent value="internships">
-            <div className="bg-white p-6 rounded-xl shadow-sm border border-border mb-8 grid md:grid-cols-4 gap-4">
-              <Input 
-                placeholder="Search internships..." 
-                value={internshipFilters.search}
-                onChange={(e) => setInternshipFilters(p => ({ ...p, search: e.target.value }))}
-              />
+            <div className="sticky top-20 z-30 bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-gray-100 mb-10 grid md:grid-cols-4 gap-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                <Input 
+                  placeholder="Search internships..." 
+                  value={internshipFilters.search}
+                  onChange={(e) => setInternshipFilters(p => ({ ...p, search: e.target.value }))}
+                  className="pl-10 bg-white border-gray-200"
+                />
+              </div>
               <Select onValueChange={(v) => setInternshipFilters(p => ({ ...p, country: v === "all" ? "" : v }))}>
-                <SelectTrigger><SelectValue placeholder="Country" /></SelectTrigger>
+                <SelectTrigger className="bg-white"><SelectValue placeholder="Country" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Countries</SelectItem>
                   <SelectItem value="UK">United Kingdom</SelectItem>
@@ -215,7 +263,7 @@ export function Opportunities() {
                 </SelectContent>
               </Select>
               <Select onValueChange={(v) => setInternshipFilters(p => ({ ...p, field: v === "all" ? "" : v }))}>
-                <SelectTrigger><SelectValue placeholder="Field" /></SelectTrigger>
+                <SelectTrigger className="bg-white"><SelectValue placeholder="Field" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Fields</SelectItem>
                   <SelectItem value="Technology">Technology</SelectItem>
@@ -225,7 +273,7 @@ export function Opportunities() {
                 </SelectContent>
               </Select>
               <Select onValueChange={(v) => setInternshipFilters(p => ({ ...p, duration: v === "all" ? "" : v }))}>
-                <SelectTrigger><SelectValue placeholder="Duration" /></SelectTrigger>
+                <SelectTrigger className="bg-white"><SelectValue placeholder="Duration" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Durations</SelectItem>
                   <SelectItem value="3 months">3 months</SelectItem>
@@ -236,36 +284,41 @@ export function Opportunities() {
             </div>
 
             {loadingInternships ? (
-              <div className="text-center py-12 text-muted-foreground">Loading internships...</div>
+              <div className="text-center py-20 text-muted-foreground text-lg">Searching internships...</div>
             ) : internships?.length === 0 ? (
-              <div className="text-center py-12 text-muted-foreground bg-white rounded-xl border border-border">No internships found matching your criteria.</div>
+              <div className="text-center py-20 text-muted-foreground bg-white rounded-2xl border border-gray-100 shadow-sm text-lg">No internships found.</div>
             ) : (
-              <motion.div variants={container} initial="hidden" animate="show" className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <motion.div variants={container} initial="hidden" animate="show" className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {internships?.map((internship) => (
-                  <motion.div key={internship.id} variants={item} className="bg-white rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-                    <div className="p-6 flex-1">
-                      <div className="flex justify-between items-start mb-2">
-                        <span className="text-xs font-semibold text-primary/80 uppercase tracking-wider">{internship.field}</span>
-                        <span className="text-xs text-muted-foreground font-medium">{internship.country}</span>
+                  <motion.div key={internship.id} variants={item} className="bg-white rounded-[24px] border border-gray-100 overflow-hidden shadow-sm hover-lift flex flex-col">
+                    <div className="p-8 flex-1">
+                      <div className="flex justify-between items-start mb-6">
+                        <Badge className="bg-indigo-100 text-indigo-800 hover:bg-indigo-100 border-0 px-3 py-1 uppercase tracking-wider">{internship.field}</Badge>
+                        <div className="flex items-center text-gray-500 text-sm font-medium bg-gray-50 px-3 py-1 rounded-full">
+                          <MapPin size={14} className="mr-1" /> {internship.country}
+                        </div>
                       </div>
-                      <h3 className="text-xl font-bold text-primary mb-1 font-poppins">{internship.title}</h3>
-                      <p className="text-sm font-medium text-gray-700 mb-4">{internship.company}</p>
-                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{internship.description}</p>
+                      <h3 className="text-2xl font-bold text-gray-900 mb-2 font-poppins">{internship.title}</h3>
+                      <p className="text-lg text-primary font-medium mb-6 flex items-center">
+                        <Building2 size={18} className="mr-2 opacity-70" /> {internship.company}
+                      </p>
+                      <p className="text-gray-600 mb-6 line-clamp-3">{internship.description}</p>
                       
-                      <div className="flex flex-wrap items-center gap-3 text-xs text-gray-600 mb-4">
-                        <div className="flex items-center gap-1 bg-gray-100 px-2 py-1 rounded">
-                          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-3.5 h-3.5"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                          {internship.duration}
+                      <div className="space-y-3 mb-6">
+                        <div className="flex items-center text-gray-700 text-sm">
+                          <Clock size={16} className="text-gray-400 mr-3 shrink-0" />
+                          <span className="font-medium">{internship.duration}</span>
                         </div>
                         {internship.stipend && (
-                          <div className="flex items-center gap-1 bg-green-50 text-green-700 px-2 py-1 rounded font-medium">
-                            {internship.stipend}
+                          <div className="flex items-center text-gray-700 text-sm">
+                            <DollarSign size={16} className="text-green-600 mr-3 shrink-0" />
+                            <span className="font-medium text-green-700">{internship.stipend}</span>
                           </div>
                         )}
                       </div>
                     </div>
-                    <div className="p-6 border-t border-border bg-gray-50/50 mt-auto">
-                      <Button className="w-full" variant="outline" asChild>
+                    <div className="p-6 pt-0 mt-auto">
+                      <Button className="w-full rounded-xl h-12 bg-gray-900 hover:bg-primary text-white" asChild>
                         <Link href="/consultation">Apply Now</Link>
                       </Button>
                     </div>
