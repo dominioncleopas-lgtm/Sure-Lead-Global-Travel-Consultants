@@ -3,20 +3,38 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: SURE LEAD GLOBAL API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: scholarships
+    description: Scholarship opportunities
+  - name: universities
+    description: University listings
+  - name: internships
+    description: Internship opportunities
+  - name: blog
+    description: Blog articles
+  - name: testimonials
+    description: Student testimonials
+  - name: consultations
+    description: Consultation bookings
+  - name: leads
+    description: Lead capture
+  - name: stats
+    description: Site statistics
+  - name: auth
+    description: Admin authentication
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +42,1202 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # ── AUTH ─────────────────────────────────────────────────────────────────────
+  /auth/login:
+    post:
+      operationId: adminLogin
+      tags: [auth]
+      summary: Admin login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResult"
+        "401":
+          description: Unauthorized
+
+  /auth/me:
+    get:
+      operationId: getAdminMe
+      tags: [auth]
+      summary: Get current admin
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminUser"
+
+  # ── STATS ────────────────────────────────────────────────────────────────────
+  /stats:
+    get:
+      operationId: getSiteStats
+      tags: [stats]
+      summary: Get site statistics (students admitted, scholarships secured, etc.)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SiteStats"
+
+  /stats/dashboard:
+    get:
+      operationId: getAdminDashboardStats
+      tags: [stats]
+      summary: Admin dashboard summary (leads, bookings, testimonials, opportunities)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  # ── SCHOLARSHIPS ─────────────────────────────────────────────────────────────
+  /scholarships:
+    get:
+      operationId: listScholarships
+      tags: [scholarships]
+      summary: List scholarships with optional filters
+      parameters:
+        - name: country
+          in: query
+          schema:
+            type: string
+        - name: degreeLevel
+          in: query
+          schema:
+            type: string
+        - name: fundingType
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Scholarship"
+    post:
+      operationId: createScholarship
+      tags: [scholarships]
+      summary: Create a scholarship (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScholarshipInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Scholarship"
+
+  /scholarships/{id}:
+    get:
+      operationId: getScholarship
+      tags: [scholarships]
+      summary: Get a scholarship by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Scholarship"
+    patch:
+      operationId: updateScholarship
+      tags: [scholarships]
+      summary: Update a scholarship (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScholarshipUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Scholarship"
+    delete:
+      operationId: deleteScholarship
+      tags: [scholarships]
+      summary: Delete a scholarship (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── UNIVERSITIES ─────────────────────────────────────────────────────────────
+  /universities:
+    get:
+      operationId: listUniversities
+      tags: [universities]
+      summary: List universities with optional filters
+      parameters:
+        - name: country
+          in: query
+          schema:
+            type: string
+        - name: degreeType
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/University"
+    post:
+      operationId: createUniversity
+      tags: [universities]
+      summary: Create a university (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UniversityInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/University"
+
+  /universities/{id}:
+    get:
+      operationId: getUniversity
+      tags: [universities]
+      summary: Get a university by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/University"
+    patch:
+      operationId: updateUniversity
+      tags: [universities]
+      summary: Update a university (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UniversityUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/University"
+    delete:
+      operationId: deleteUniversity
+      tags: [universities]
+      summary: Delete a university (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── INTERNSHIPS ──────────────────────────────────────────────────────────────
+  /internships:
+    get:
+      operationId: listInternships
+      tags: [internships]
+      summary: List internships with optional filters
+      parameters:
+        - name: country
+          in: query
+          schema:
+            type: string
+        - name: field
+          in: query
+          schema:
+            type: string
+        - name: duration
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Internship"
+    post:
+      operationId: createInternship
+      tags: [internships]
+      summary: Create an internship (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InternshipInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Internship"
+
+  /internships/{id}:
+    get:
+      operationId: getInternship
+      tags: [internships]
+      summary: Get an internship by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Internship"
+    patch:
+      operationId: updateInternship
+      tags: [internships]
+      summary: Update an internship (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InternshipUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Internship"
+    delete:
+      operationId: deleteInternship
+      tags: [internships]
+      summary: Delete an internship (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── BLOG ─────────────────────────────────────────────────────────────────────
+  /blog:
+    get:
+      operationId: listBlogPosts
+      tags: [blog]
+      summary: List blog posts
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BlogPost"
+    post:
+      operationId: createBlogPost
+      tags: [blog]
+      summary: Create a blog post (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BlogPostInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+
+  /blog/{id}:
+    get:
+      operationId: getBlogPost
+      tags: [blog]
+      summary: Get a blog post by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+    patch:
+      operationId: updateBlogPost
+      tags: [blog]
+      summary: Update a blog post (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BlogPostUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+    delete:
+      operationId: deleteBlogPost
+      tags: [blog]
+      summary: Delete a blog post (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── TESTIMONIALS ─────────────────────────────────────────────────────────────
+  /testimonials:
+    get:
+      operationId: listTestimonials
+      tags: [testimonials]
+      summary: List testimonials
+      parameters:
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Testimonial"
+    post:
+      operationId: createTestimonial
+      tags: [testimonials]
+      summary: Create a testimonial (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TestimonialInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Testimonial"
+
+  /testimonials/{id}:
+    patch:
+      operationId: updateTestimonial
+      tags: [testimonials]
+      summary: Update a testimonial (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TestimonialUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Testimonial"
+    delete:
+      operationId: deleteTestimonial
+      tags: [testimonials]
+      summary: Delete a testimonial (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # ── CONSULTATIONS ─────────────────────────────────────────────────────────────
+  /consultations:
+    get:
+      operationId: listConsultations
+      tags: [consultations]
+      summary: List consultation bookings (admin)
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Consultation"
+    post:
+      operationId: createConsultation
+      tags: [consultations]
+      summary: Book a consultation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConsultationInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Consultation"
+
+  /consultations/{id}:
+    patch:
+      operationId: updateConsultation
+      tags: [consultations]
+      summary: Update consultation status (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConsultationUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Consultation"
+
+  # ── LEADS ─────────────────────────────────────────────────────────────────────
+  /leads:
+    get:
+      operationId: listLeads
+      tags: [leads]
+      summary: List captured leads (admin)
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lead"
+    post:
+      operationId: createLead
+      tags: [leads]
+      summary: Submit a lead capture form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    # ── AUTH ────────────────────────────────────────────────────────────────────
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    AuthResult:
+      type: object
+      required: [token, admin]
+      properties:
+        token:
+          type: string
+        admin:
+          $ref: "#/components/schemas/AdminUser"
+
+    AdminUser:
+      type: object
+      required: [id, email, name]
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        name:
+          type: string
+
+    # ── STATS ───────────────────────────────────────────────────────────────────
+    SiteStats:
+      type: object
+      required: [studentsAdmitted, scholarshipsSecured, countriesServed, partnerInstitutions]
+      properties:
+        studentsAdmitted:
+          type: integer
+        scholarshipsSecured:
+          type: integer
+        countriesServed:
+          type: integer
+        partnerInstitutions:
+          type: integer
+
+    DashboardStats:
+      type: object
+      required: [totalLeads, totalBookings, totalTestimonials, totalScholarships, totalUniversities, totalInternships, recentLeads, recentBookings]
+      properties:
+        totalLeads:
+          type: integer
+        totalBookings:
+          type: integer
+        totalTestimonials:
+          type: integer
+        totalScholarships:
+          type: integer
+        totalUniversities:
+          type: integer
+        totalInternships:
+          type: integer
+        recentLeads:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lead"
+        recentBookings:
+          type: array
+          items:
+            $ref: "#/components/schemas/Consultation"
+
+    # ── SCHOLARSHIP ─────────────────────────────────────────────────────────────
+    Scholarship:
+      type: object
+      required: [id, title, country, degreeLevel, fundingType, deadline, description, amount, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        country:
+          type: string
+        degreeLevel:
+          type: string
+        fundingType:
+          type: string
+        deadline:
+          type: string
+        description:
+          type: string
+        amount:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        applyUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+
+    ScholarshipInput:
+      type: object
+      required: [title, country, degreeLevel, fundingType, deadline, description]
+      properties:
+        title:
+          type: string
+        country:
+          type: string
+        degreeLevel:
+          type: string
+        fundingType:
+          type: string
+        deadline:
+          type: string
+        description:
+          type: string
+        amount:
+          type: string
+        imageUrl:
+          type: string
+        applyUrl:
+          type: string
+        featured:
+          type: boolean
+
+    ScholarshipUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        country:
+          type: string
+        degreeLevel:
+          type: string
+        fundingType:
+          type: string
+        deadline:
+          type: string
+        description:
+          type: string
+        amount:
+          type: string
+        imageUrl:
+          type: string
+        applyUrl:
+          type: string
+        featured:
+          type: boolean
+
+    # ── UNIVERSITY ──────────────────────────────────────────────────────────────
+    University:
+      type: object
+      required: [id, name, country, degreeType, description, ranking, tuitionRange, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        country:
+          type: string
+        degreeType:
+          type: string
+        description:
+          type: string
+        ranking:
+          type: ["integer", "null"]
+        tuitionRange:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        websiteUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+
+    UniversityInput:
+      type: object
+      required: [name, country, degreeType, description]
+      properties:
+        name:
+          type: string
+        country:
+          type: string
+        degreeType:
+          type: string
+        description:
+          type: string
+        ranking:
+          type: integer
+        tuitionRange:
+          type: string
+        imageUrl:
+          type: string
+        websiteUrl:
+          type: string
+        featured:
+          type: boolean
+
+    UniversityUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        country:
+          type: string
+        degreeType:
+          type: string
+        description:
+          type: string
+        ranking:
+          type: integer
+        tuitionRange:
+          type: string
+        imageUrl:
+          type: string
+        websiteUrl:
+          type: string
+        featured:
+          type: boolean
+
+    # ── INTERNSHIP ──────────────────────────────────────────────────────────────
+    Internship:
+      type: object
+      required: [id, title, company, country, field, duration, description, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        company:
+          type: string
+        country:
+          type: string
+        field:
+          type: string
+        duration:
+          type: string
+        description:
+          type: string
+        stipend:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        applyUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+
+    InternshipInput:
+      type: object
+      required: [title, company, country, field, duration, description]
+      properties:
+        title:
+          type: string
+        company:
+          type: string
+        country:
+          type: string
+        field:
+          type: string
+        duration:
+          type: string
+        description:
+          type: string
+        stipend:
+          type: string
+        imageUrl:
+          type: string
+        applyUrl:
+          type: string
+        featured:
+          type: boolean
+
+    InternshipUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        company:
+          type: string
+        country:
+          type: string
+        field:
+          type: string
+        duration:
+          type: string
+        description:
+          type: string
+        stipend:
+          type: string
+        imageUrl:
+          type: string
+        applyUrl:
+          type: string
+        featured:
+          type: boolean
+
+    # ── BLOG ────────────────────────────────────────────────────────────────────
+    BlogPost:
+      type: object
+      required: [id, title, slug, category, content, excerpt, author, publishedAt, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        category:
+          type: string
+        content:
+          type: string
+        excerpt:
+          type: string
+        author:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        publishedAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    BlogPostInput:
+      type: object
+      required: [title, slug, category, content, excerpt, author]
+      properties:
+        title:
+          type: string
+        slug:
+          type: string
+        category:
+          type: string
+        content:
+          type: string
+        excerpt:
+          type: string
+        author:
+          type: string
+        imageUrl:
+          type: string
+        featured:
+          type: boolean
+        publishedAt:
+          type: string
+
+    BlogPostUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        slug:
+          type: string
+        category:
+          type: string
+        content:
+          type: string
+        excerpt:
+          type: string
+        author:
+          type: string
+        imageUrl:
+          type: string
+        featured:
+          type: boolean
+        publishedAt:
+          type: string
+
+    # ── TESTIMONIAL ─────────────────────────────────────────────────────────────
+    Testimonial:
+      type: object
+      required: [id, studentName, country, university, story, rating, createdAt]
+      properties:
+        id:
+          type: integer
+        studentName:
+          type: string
+        country:
+          type: string
+        university:
+          type: string
+        program:
+          type: ["string", "null"]
+        story:
+          type: string
+        rating:
+          type: integer
+        photoUrl:
+          type: ["string", "null"]
+        videoUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+
+    TestimonialInput:
+      type: object
+      required: [studentName, country, university, story, rating]
+      properties:
+        studentName:
+          type: string
+        country:
+          type: string
+        university:
+          type: string
+        program:
+          type: string
+        story:
+          type: string
+        rating:
+          type: integer
+        photoUrl:
+          type: string
+        videoUrl:
+          type: string
+        featured:
+          type: boolean
+
+    TestimonialUpdate:
+      type: object
+      properties:
+        studentName:
+          type: string
+        country:
+          type: string
+        university:
+          type: string
+        program:
+          type: string
+        story:
+          type: string
+        rating:
+          type: integer
+        photoUrl:
+          type: string
+        videoUrl:
+          type: string
+        featured:
+          type: boolean
+
+    # ── CONSULTATION ────────────────────────────────────────────────────────────
+    Consultation:
+      type: object
+      required: [id, fullName, email, phone, countryOfInterest, intendedCourse, preferredDate, status, createdAt]
+      properties:
+        id:
+          type: integer
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        countryOfInterest:
+          type: string
+        intendedCourse:
+          type: string
+        preferredDate:
+          type: string
+        message:
+          type: ["string", "null"]
+        status:
+          type: string
+        createdAt:
+          type: string
+
+    ConsultationInput:
+      type: object
+      required: [fullName, email, phone, countryOfInterest, intendedCourse, preferredDate]
+      properties:
+        fullName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        countryOfInterest:
+          type: string
+        intendedCourse:
+          type: string
+        preferredDate:
+          type: string
+        message:
+          type: string
+
+    ConsultationUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+
+    # ── LEAD ────────────────────────────────────────────────────────────────────
+    Lead:
+      type: object
+      required: [id, name, email, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        interest:
+          type: ["string", "null"]
+        source:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    LeadInput:
+      type: object
+      required: [name, email]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        interest:
+          type: string
+        source:
+          type: string

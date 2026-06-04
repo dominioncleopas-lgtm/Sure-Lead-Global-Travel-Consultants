@@ -1,0 +1,448 @@
+# REPLIT BUILD PROMPT
+
+## Project Title
+
+SURE LEAD GLOBAL – International Education & Scholarship Portal
+
+## Project Overview
+
+Build a modern, professional, mobile-first web application for SURE LEAD GLOBAL, an international education consulting organization that assists students with:
+
+* Study Abroad Admissions
+* International Internship Opportunities
+* Scholarship Opportunities
+* Study Loan Assistance
+* University Selection and Application Support
+* Visa Guidance for Students
+* Educational Consulting
+
+The platform should be highly professional, trustworthy, fast, responsive, and optimized for lead generation.
+
+---
+
+# OBJECTIVES
+
+The website should:
+
+1. Generate qualified student leads.
+2. Promote study-abroad opportunities.
+3. Showcase scholarship opportunities.
+4. Display internship programs worldwide.
+5. Assist students in finding suitable study loans.
+6. Build trust through testimonials and success stories.
+7. Enable online consultation bookings.
+8. Allow administrators to manage content without coding knowledge.
+
+---
+
+# TECHNOLOGY STACK
+
+Frontend:
+
+* React 19
+* TypeScript
+* Tailwind CSS
+* ShadCN UI
+* Framer Motion
+
+Backend:
+
+* Node.js
+* Express.js
+
+Database:
+
+* PostgreSQL
+
+Authentication:
+
+* JWT Authentication
+* Secure Admin Login
+
+Hosting:
+
+* Replit Deployment Ready
+
+---
+
+# BRANDING
+
+Business Name:
+SURE LEAD GLOBAL
+
+Tagline:
+Your Gateway to Global Education Opportunities
+
+Primary Color:
+#0A3D91
+
+Secondary Color:
+#D4A017
+
+Accent Color:
+#FFFFFF
+
+Font:
+
+* Poppins
+* Inter
+
+Design Style:
+
+* Premium
+* Modern
+* Professional
+* Trustworthy
+* Clean White Space
+* High Conversion
+
+---
+
+# WEBSITE PAGES
+
+## 1. HOME PAGE
+
+Hero Section:
+Headline:
+"Study Abroad With Confidence"
+
+Subheading:
+Helping students secure admissions, scholarships, internships, and study financing opportunities worldwide.
+
+Buttons:
+
+* Book Consultation
+* Explore Opportunities
+
+Hero Background:
+International students, universities, graduation scenes, and global landmarks.
+
+Sections:
+
+### Why Choose Us
+
+* Expert Guidance
+* Global Partnerships
+* Scholarship Support
+* Personalized Counseling
+
+### Services Overview
+
+Cards for:
+
+* Study Abroad Admissions
+* Scholarships
+* International Internships
+* Study Loans
+* Student Visa Guidance
+
+### Statistics
+
+Animated counters:
+
+* Students Admitted
+* Scholarships Secured
+* Countries Served
+* Partner Institutions
+
+### Testimonials
+
+Carousel slider:
+
+* Student photo
+* Name
+* Country
+* University
+* Success story
+
+### Success Stories
+
+Featured student journeys.
+
+### Consultation CTA
+
+Large banner encouraging bookings.
+
+---
+
+## 2. ABOUT US PAGE
+
+Sections:
+
+* Company Overview
+* Mission
+* Vision
+* Core Values
+* Team Profiles
+
+---
+
+## 3. SERVICES PAGE
+
+### Study Abroad Admissions
+
+* Undergraduate
+* Postgraduate
+* Professional Programs
+
+### Scholarships
+
+* Fully Funded
+* Partial Scholarships
+* Government Scholarships
+* University Scholarships
+
+### International Internships
+
+* Summer Internships
+* Graduate Internships
+* Research Internships
+
+### Study Loans
+
+* Loan Advisory
+* Loan Matching
+* Application Assistance
+
+### Student Visa Guidance
+
+* Documentation Support
+* Visa Preparation
+* Interview Preparation
+
+---
+
+## 4. OPPORTUNITIES PORTAL
+
+Dynamic searchable database.
+
+Categories:
+
+### Scholarships
+
+Filters:
+
+* Country
+* Degree Level
+* Deadline
+* Funding Type
+
+### Universities
+
+Filters:
+
+* Country
+* Tuition Range
+* Degree Type
+
+### Internships
+
+Filters:
+
+* Country
+* Field
+* Duration
+
+Search functionality required.
+
+---
+
+## 5. SUCCESS STORIES PAGE
+
+Display:
+
+* Student Success Stories
+* Scholarship Winners
+* University Admissions
+* Internship Placements
+
+Support:
+
+* Images
+* Videos
+* Written Testimonials
+
+---
+
+## 6. BLOG & RESOURCES
+
+Categories:
+
+* Study Abroad Tips
+* Scholarship Alerts
+* Student Visa Updates
+* University Application Guides
+* Internship Insights
+
+Features:
+
+* Search
+* Categories
+* Featured Posts
+* Related Articles
+
+---
+
+## 7. CONSULTATION BOOKING PAGE
+
+Booking Form:
+
+Fields:
+
+* Full Name
+* Email
+* Phone Number
+* Country of Interest
+* Intended Course
+* Preferred Date
+* Message
+
+Admin receives notification.
+
+---
+
+## 8. CONTACT PAGE
+
+Features:
+
+* Contact Form
+* Office Address
+* Email
+* Phone Number
+* Google Map
+* WhatsApp Chat Integration
+
+---
+
+# ADMIN DASHBOARD
+
+Secure Login Required.
+
+Modules:
+
+### Dashboard Overview
+
+Display:
+
+* Leads
+* Bookings
+* Testimonials
+* Opportunities
+
+### Opportunity Management
+
+CRUD:
+
+* Scholarships
+* Universities
+* Internships
+
+### Blog Management
+
+CRUD:
+
+* Articles
+* Categories
+
+### Testimonials Management
+
+CRUD:
+
+* Student Stories
+* Videos
+* Reviews
+
+### Consultation Management
+
+View:
+
+* Bookings
+* Leads
+* Messages
+
+---
+
+# USER EXPERIENCE REQUIREMENTS
+
+* Fully responsive
+* Mobile-first design
+* Fast loading
+* Accessibility compliant
+* SEO optimized
+
+---
+
+# SEO REQUIREMENTS
+
+Generate:
+
+* Meta Tags
+* Sitemap
+* Robots.txt
+
+Target Keywords:
+
+* Study Abroad
+* Scholarships
+* International Internships
+* Study Loans
+* Student Visa Assistance
+
+---
+
+# CONVERSION FEATURES
+
+Every page must contain:
+
+* Book Consultation Button
+* WhatsApp Contact Button
+* Lead Capture Form
+
+Trust Elements:
+
+* Testimonials
+* Student Success Stories
+* Statistics
+* Partner Logos
+
+---
+
+# SECURITY
+
+* Input Validation
+* JWT Authentication
+* Password Hashing
+* Rate Limiting
+* CSRF Protection
+* Secure Admin Access
+
+---
+
+# FUTURE PHASE 2 FEATURES
+
+* AI Scholarship Matcher
+* AI University Recommender
+* Student Portal
+* Document Upload Center
+* Application Tracking Dashboard
+* Online Payments
+* Multi-language Support
+
+---
+
+# DELIVERABLE
+
+Generate a fully functional production-ready web application with:
+
+* Modern UI/UX
+* Admin Dashboard
+* PostgreSQL Database
+* Responsive Design
+* Opportunity Management System
+* Consultation Booking System
+* Blog System
+* Testimonial Management System
+* SEO Optimization
+* Replit Deployment Configuration
+
+The application should be ready for deployment with clean architecture, reusable components, scalable code structure, and professional animations.

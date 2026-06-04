@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "SURE LEAD GLOBAL"
+version = "1.0.0"
+id = "artifacts/sure-lead"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24777
+
+[services.development]
+run = "pnpm --filter @workspace/sure-lead run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sure-lead", "run", "build" ]
+publicDir = "artifacts/sure-lead/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24777"
+BASE_PATH = "/"
