@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import { PARTNER_COUNTRIES } from "@/lib/countries";
 import { 
   useListScholarships, getListScholarshipsQueryKey,
   useListUniversities, getListUniversitiesQueryKey,
@@ -93,10 +94,9 @@ export function Opportunities() {
                 <SelectTrigger className="bg-white"><SelectValue placeholder="Country" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Countries</SelectItem>
-                  <SelectItem value="UK">United Kingdom</SelectItem>
-                  <SelectItem value="USA">United States</SelectItem>
-                  <SelectItem value="Canada">Canada</SelectItem>
-                  <SelectItem value="Australia">Australia</SelectItem>
+                  {PARTNER_COUNTRIES.map((c) => (
+                    <SelectItem key={c} value={c}>{c}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <Select onValueChange={(v) => setScholarshipFilters(p => ({ ...p, degreeLevel: v === "all" ? "" : v }))}>
@@ -182,10 +182,9 @@ export function Opportunities() {
                 <SelectTrigger className="bg-white"><SelectValue placeholder="Country" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Countries</SelectItem>
-                  <SelectItem value="UK">United Kingdom</SelectItem>
-                  <SelectItem value="USA">United States</SelectItem>
-                  <SelectItem value="Canada">Canada</SelectItem>
-                  <SelectItem value="Australia">Australia</SelectItem>
+                  {PARTNER_COUNTRIES.map((c) => (
+                    <SelectItem key={c} value={c}>{c}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <Select onValueChange={(v) => setUniversityFilters(p => ({ ...p, degreeType: v === "all" ? "" : v }))}>
@@ -256,10 +255,9 @@ export function Opportunities() {
                 <SelectTrigger className="bg-white"><SelectValue placeholder="Country" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Countries</SelectItem>
-                  <SelectItem value="UK">United Kingdom</SelectItem>
-                  <SelectItem value="USA">United States</SelectItem>
-                  <SelectItem value="Canada">Canada</SelectItem>
-                  <SelectItem value="Australia">Australia</SelectItem>
+                  {PARTNER_COUNTRIES.map((c) => (
+                    <SelectItem key={c} value={c}>{c}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
               <Select onValueChange={(v) => setInternshipFilters(p => ({ ...p, field: v === "all" ? "" : v }))}>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { PARTNER_COUNTRIES } from "@/lib/countries";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -256,12 +257,10 @@ export function Consultation() {
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                <SelectItem value="UK">United Kingdom</SelectItem>
-                                <SelectItem value="USA">United States</SelectItem>
-                                <SelectItem value="Canada">Canada</SelectItem>
-                                <SelectItem value="Australia">Australia</SelectItem>
-                                <SelectItem value="Europe">Europe (Other)</SelectItem>
-                                <SelectItem value="Asia">Asia</SelectItem>
+                                {PARTNER_COUNTRIES.map((c) => (
+                                  <SelectItem key={c} value={c}>{c}</SelectItem>
+                                ))}
+                                <SelectItem value="Other">Other (contact us)</SelectItem>
                               </SelectContent>
                             </Select>
                             <FormMessage />

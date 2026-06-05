@@ -40,7 +40,7 @@ const services = [
     title: "Student Visa Guidance",
     tag: "High Success Rate",
     tagColor: "bg-[#22C55E] text-white",
-    description: "Complete documentation, biometric assistance, and interview coaching for student visas to the UK, USA, Canada, Australia, Germany, and 30+ other destinations.",
+    description: "Complete documentation, biometric assistance, and interview coaching for student visas to the UK, USA, Canada, Australia, Germany, France, Malaysia, Singapore, Dubai, and 20+ other partner destinations.",
     features: ["Document checklist & preparation", "Visa application form assistance", "Financial documentation advice", "Embassy interview coaching", "Re-application support if needed"],
     gradient: "from-[#6366F1] to-[#8B5CF6]",
   },
