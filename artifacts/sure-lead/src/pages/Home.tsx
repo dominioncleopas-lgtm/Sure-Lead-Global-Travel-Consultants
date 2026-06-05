@@ -51,7 +51,7 @@ export function Home() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-8 text-blue-100 font-medium"
           >
             <span className="flex h-2 w-2 rounded-full bg-green-400"></span>
-            Admissions Open for 2024/2025
+            Admissions Open for 2026/2027
           </motion.div>
           <motion.h1 
             initial={{ opacity: 0, y: 30 }}
@@ -59,8 +59,8 @@ export function Home() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-6xl md:text-8xl font-extrabold font-poppins mb-6 leading-[1.1] text-white"
           >
-            Your Gateway to<br />
-            <span className="gradient-text-gold">World-Class</span> Education
+            Sure Lead Global<br />
+            <span className="gradient-text-gold">Travel</span> Consultants
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 30 }}
@@ -68,7 +68,7 @@ export function Home() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-xl md:text-2xl text-blue-100/90 max-w-3xl mx-auto mb-12 leading-relaxed font-light"
           >
-            SURE LEAD GLOBAL is the premier partner for ambitious minds. Discover fully-funded scholarships, prestigious universities, and career-defining internships.
+            We specialize in guiding students, professionals, and aspiring migrants through verified processes that make relocation, admissions and international opportunities easier, faster and more accessible.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 30 }}

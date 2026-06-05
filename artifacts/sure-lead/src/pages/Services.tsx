@@ -92,10 +92,10 @@ export function Services() {
           <motion.div variants={stagger} initial="hidden" animate="show">
             <motion.p variants={fadeUp} className="text-secondary font-semibold tracking-widest uppercase text-sm mb-4">What We Do</motion.p>
             <motion.h1 variants={fadeUp} className="text-5xl md:text-6xl font-bold font-poppins mb-6 leading-tight">
-              Every Service You Need to Study Abroad
+              At Sure Lead global, we make your international education dreams a reality.
             </motion.h1>
             <motion.p variants={fadeUp} className="text-blue-100 text-xl leading-relaxed max-w-3xl mx-auto">
-              From selecting the right university to landing in your new country — SURE LEAD GLOBAL handles every step of your international education journey.
+              From selecting the right university to landing in your new country — SURE LEAD GLOBAL proides step by step support for your international education journey.
             </motion.p>
           </motion.div>
         </div>
