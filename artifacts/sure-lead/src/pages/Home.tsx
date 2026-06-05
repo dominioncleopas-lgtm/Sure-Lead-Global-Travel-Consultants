@@ -3,8 +3,40 @@ import { Button } from "@/components/ui/button";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { useGetSiteStats, getGetSiteStatsQueryKey, useListTestimonials, getListTestimonialsQueryKey } from "@workspace/api-client-react";
-import { ChevronRight, Globe2, GraduationCap, Award, BookOpen, Clock, ArrowRight } from "lucide-react";
+import { ChevronRight, Globe2, GraduationCap, Award, BookOpen, Clock, ArrowRight, MapPin } from "lucide-react";
 import useEmblaCarousel from 'embla-carousel-react';
+
+const COUNTRIES = [
+  { name: "USA", flag: "🇺🇸" },
+  { name: "Canada", flag: "🇨🇦" },
+  { name: "UK", flag: "🇬🇧" },
+  { name: "Australia", flag: "🇦🇺" },
+  { name: "New Zealand", flag: "🇳🇿" },
+  { name: "Germany", flag: "🇩🇪" },
+  { name: "France", flag: "🇫🇷" },
+  { name: "Finland", flag: "🇫🇮" },
+  { name: "Malta", flag: "🇲🇹" },
+  { name: "Spain", flag: "🇪🇸" },
+  { name: "Italy", flag: "🇮🇹" },
+  { name: "Portugal", flag: "🇵🇹" },
+  { name: "Hungary", flag: "🇭🇺" },
+  { name: "Lithuania", flag: "🇱🇹" },
+  { name: "Switzerland", flag: "🇨🇭" },
+  { name: "Luxembourg", flag: "🇱🇺" },
+  { name: "Croatia", flag: "🇭🇷" },
+  { name: "Poland", flag: "🇵🇱" },
+  { name: "Brazil", flag: "🇧🇷" },
+  { name: "China", flag: "🇨🇳" },
+  { name: "Japan", flag: "🇯🇵" },
+  { name: "Cyprus", flag: "🇨🇾" },
+  { name: "Dubai", flag: "🇦🇪" },
+  { name: "Bulgaria", flag: "🇧🇬" },
+  { name: "Singapore", flag: "🇸🇬" },
+  { name: "Malaysia", flag: "🇲🇾" },
+  { name: "Romania", flag: "🇷🇴" },
+  { name: "Turkey", flag: "🇹🇷" },
+  { name: "Mauritius", flag: "🇲🇺" },
+];
 
 function AnimatedCounter({ value, label }: { value: number; label: string }) {
   return (
@@ -165,6 +197,80 @@ export function Home() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Partner Countries */}
+      <section className="py-24 bg-[#F8FAFC]">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-14"
+          >
+            <div className="inline-flex items-center gap-2 bg-[#0A3D91]/8 text-[#0A3D91] px-4 py-2 rounded-full text-sm font-semibold tracking-widest uppercase mb-4">
+              <MapPin size={14} />
+              Our Reach
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold font-poppins text-[#0A3D91] mb-4">
+              29 Countries & Counting
+            </h2>
+            <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+              We have active university partnerships across every major destination for international education.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04 } } }}
+            className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3"
+          >
+            {COUNTRIES.map((country) => (
+              <motion.div
+                key={country.name}
+                variants={{
+                  hidden: { opacity: 0, scale: 0.85 },
+                  show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 300, damping: 22 } }
+                }}
+                whileHover={{ y: -4, scale: 1.06 }}
+                className="bg-white rounded-2xl p-3 flex flex-col items-center gap-2 border border-gray-100 shadow-sm cursor-default group"
+              >
+                <span className="text-3xl leading-none">{country.flag}</span>
+                <span className="text-[11px] font-semibold text-gray-600 text-center leading-tight group-hover:text-[#0A3D91] transition-colors">
+                  {country.name}
+                </span>
+              </motion.div>
+            ))}
+
+            {/* "More coming" card */}
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, scale: 0.85 },
+                show: { opacity: 1, scale: 1, transition: { type: "spring" as const, stiffness: 300, damping: 22 } }
+              }}
+              className="bg-gradient-to-br from-[#0A3D91] to-[#3B82F6] rounded-2xl p-3 flex flex-col items-center justify-center gap-1 shadow-md"
+            >
+              <span className="text-2xl leading-none">🌍</span>
+              <span className="text-[10px] font-bold text-white text-center leading-tight">& more soon</span>
+            </motion.div>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.5 }}
+            className="text-center text-gray-500 text-sm mt-8"
+          >
+            Don't see your destination?{" "}
+            <Link href="/consultation" className="text-[#0A3D91] font-semibold underline underline-offset-2 hover:text-secondary transition-colors">
+              Reach out — we're growing.
+            </Link>
+          </motion.p>
         </div>
       </section>
 
